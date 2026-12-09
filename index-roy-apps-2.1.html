@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <meta name="description" content="ROY APPS: desarrollo independiente de aplicaciones Android. Conoce MUSIC PRO y nuestros próximos proyectos.">
+  <title>ROY APPS — Ideas que se convierten en aplicaciones</title>
+  <meta name="description" content="Conoce las aplicaciones de ROY APPS, sus novedades y las últimas versiones de MUSIC PRO.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080a12;
+      --surface: #101522;
+      --surface-2: #151c2d;
+      --text: #f5f7ff;
+      --muted: #a6b0c5;
+      --cyan: #43dff4;
+      --violet: #a47bff;
+      --line: rgba(210,225,255,.13);
+      --radius: 24px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 3%, rgba(48,207,238,.13), transparent 32rem),
+        radial-gradient(ellipse at 92% 12%, rgba(145,96,255,.17), transparent 34rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8,10,18,.82);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; letter-spacing: .13em; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px;
+      color: #071019; font-size: 1.3rem; font-weight: 950;
+      background: linear-gradient(135deg,var(--cyan),#8ba8ff 52%,var(--violet));
+      box-shadow: 0 0 30px rgba(67,223,244,.2);
+    }
+    .brand-name { font-size: 1.02rem; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: .92rem; font-weight: 650; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta { padding: 10px 16px; border: 1px solid rgba(67,223,244,.35); border-radius: 12px; color: var(--cyan); }
+    .hero { position: relative; overflow: hidden; padding: 112px 0 100px; text-align: center; }
+    .hero::before {
+      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
+      left: 50%; top: 10px; transform: translateX(-50%);
+      background: linear-gradient(135deg,rgba(67,223,244,.09),rgba(164,123,255,.10));
+      filter: blur(70px); pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--cyan); font-size: .75rem; font-weight: 850;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .8; }
+    h1 { margin: 20px 0 18px; font-size: clamp(3.5rem, 12vw, 7.5rem); line-height: .98; letter-spacing: -.075em; font-weight: 950; }
+    .gradient-text {
+      background: linear-gradient(100deg,var(--cyan) 5%,#8aaaff 48%,var(--violet) 92%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-copy { max-width: 720px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem,2.5vw,1.2rem); }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 20px; border-radius: 13px; border: 1px solid var(--line);
+      font-size: .92rem; font-weight: 800; transition: transform .2s ease, filter .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-3px); filter: brightness(1.08); }
+    .button-primary { color: #061019; border: 0; background: linear-gradient(105deg,var(--cyan),#9a8bff); box-shadow: 0 10px 30px rgba(67,223,244,.13); }
+    .button-quiet { background: rgba(255,255,255,.035); }
+    .hero-note { margin-top: 28px; color: #7f8ba4; font-size: .82rem; }
+    .section { padding: 82px 0; }
+    .section-heading { max-width: 700px; margin: 0 auto 38px; text-align: center; }
+    .section-heading h2 { margin: 12px 0 8px; font-size: clamp(2rem,5vw,3.2rem); line-height: 1.12; letter-spacing: -.055em; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .apps-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+    .app-card {
+      position: relative; overflow: hidden; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg,rgba(21,28,45,.96),rgba(12,16,27,.96));
+      box-shadow: 0 22px 70px rgba(0,0,0,.2);
+    }
+    .app-card::after {
+      content: ""; position: absolute; width: 190px; height: 190px; right: -95px; top: -105px;
+      border-radius: 50%; background: rgba(67,223,244,.11); filter: blur(25px); pointer-events: none;
+    }
+    .app-card.notes::after { background: rgba(164,123,255,.16); }
+    .app-head { position: relative; display: flex; align-items: center; gap: 17px; margin-bottom: 22px; }
+    .app-symbol {
+      width: 68px; height: 68px; flex: 0 0 68px; display: grid; place-items: center;
+      border-radius: 20px; color: #071019; font-size: 1.4rem; font-weight: 950;
+      background: linear-gradient(135deg,var(--cyan),#8e9fff 55%,var(--violet));
+      box-shadow: 0 8px 28px rgba(67,223,244,.13);
+    }
+    .notes .app-symbol { background: linear-gradient(135deg,#8e9fff,var(--violet)); }
+    .app-category { color: var(--cyan); font-size: .73rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .notes .app-category { color: #bea4ff; }
+    .app-card h3 { margin: 3px 0 0; font-size: 1.55rem; letter-spacing: -.035em; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px;
+      color: #a8f0d1; font-size: .78rem; font-weight: 750;
+    }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #54e6a8; box-shadow: 0 0 12px rgba(84,230,168,.65); }
+    .notes .status { color: #d0c1ff; }
+    .notes .status::before { background: #ad8bff; box-shadow: 0 0 12px rgba(173,139,255,.65); }
+    .app-description { min-height: 78px; margin: 0 0 20px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 25px; }
+    .chips span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: #d7def0; background: rgba(255,255,255,.035); font-size: .76rem; }
+    .app-card .button { width: 100%; }
+    .button-disabled { color: #a7abc0; background: rgba(255,255,255,.035); cursor: default; }
+    .button-disabled:hover { transform: none; filter: none; }
+    .values-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+    .value-card { padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: rgba(16,21,34,.72); }
+    .value-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: var(--cyan); background: rgba(67,223,244,.1); font-size: 1.2rem; }
+    .value-card h3 { margin: 15px 0 5px; font-size: 1.05rem; }
+    .value-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .about-panel {
+      padding: clamp(28px,5vw,52px); border: 1px solid var(--line); border-radius: 28px; text-align: center;
+      background: linear-gradient(115deg,rgba(67,223,244,.075),rgba(164,123,255,.095));
+    }
+    .about-panel h2 { margin: 12px 0; font-size: clamp(2rem,5vw,3rem); letter-spacing: -.05em; }
+    .about-panel p { max-width: 740px; margin: 0 auto; color: var(--muted); }
+    .about-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+
+    .news-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .news-card { padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg,rgba(21,28,45,.92),rgba(12,16,27,.94)); }
+    .news-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 13px; color: var(--muted); font-size: .76rem; }
+    .news-tag { padding: 4px 9px; border-radius: 999px; color: var(--cyan); background: rgba(67,223,244,.1); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .news-card h3 { margin: 0 0 9px; font-size: 1.22rem; letter-spacing: -.025em; }
+    .news-card p { margin: 0 0 17px; color: var(--muted); }
+    .news-link { display: inline-flex; align-items: center; gap: 7px; color: var(--cyan); font-weight: 800; font-size: .9rem; }
+    .news-list { margin: 0 0 18px; padding-left: 19px; color: #d7def0; font-size: .9rem; }
+    .news-list li + li { margin-top: 5px; }
+    .gallery-note { margin-top: 22px; padding: 18px 20px; border: 1px dashed rgba(164,123,255,.42); border-radius: 17px; color: var(--muted); background: rgba(164,123,255,.055); text-align: center; }
+    .gallery-note strong { color: #d7c8ff; }
+    .site-footer { margin-top: 40px; padding: 28px 0; border-top: 1px solid var(--line); color: #8994aa; font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .footer-brand { color: var(--text); font-weight: 850; letter-spacing: .1em; }
+    @media (max-width: 760px) {
+      .container { width: min(var(--max),calc(100% - 34px)); }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 16px; font-size: .84rem; }
+      .nav-cta { display: none; }
+      .hero { padding: 88px 0 76px; }
+      .section { padding: 62px 0; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .app-description { min-height: 0; }
+      .values-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 430px) {
+      .container { width: calc(100% - 28px); }
+      .brand { gap: 8px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
+      .brand-name { font-size: .9rem; }
+      .nav-links { gap: 12px; font-size: .78rem; }
+      .nav-links a[href="#novedades"] { display: none; }
+      .hero { padding: 72px 0 62px; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .app-card { padding: 23px 20px; }
+      .app-symbol { width: 60px; height: 60px; flex-basis: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="ROY APPS, inicio">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-name">ROY APPS</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#aplicaciones">Aplicaciones</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#nosotros">Nosotros</a>
+        <a class="nav-cta" href="https://github.com/netray27" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="eyebrow">Desarrollo independiente · Android</div>
+        <h1>Ideas que se convierten<br><span class="gradient-text">en aplicaciones.</span></h1>
+        <p class="hero-copy">Creamos herramientas digitales con creatividad, dedicación y tecnología. Cada proyecto nace con una idea: hacer que la tecnología sea útil y esté al alcance de todos.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#aplicaciones">Explorar aplicaciones <span aria-hidden="true">↘</span></a>
+          <a class="button button-quiet" href="#nosotros">Conocer ROY APPS</a>
+        </div>
+        <div class="hero-note">Un proyecto independiente de creación de software.</div>
+      </div>
+    </section>
+
+    <section class="section" id="aplicaciones">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Nuestro catálogo</div>
+          <h2>Aplicaciones creadas<br>para el día a día.</h2>
+          <p>Conoce los proyectos de ROY APPS y descubre en qué estamos trabajando.</p>
+        </div>
+
+        <div class="apps-grid">
+          <article class="app-card">
+            <div class="app-head">
+              <div class="app-symbol" aria-hidden="true">MP</div>
+              <div>
+                <div class="app-category">Audio · Video</div>
+                <h3>MUSIC PRO</h3>
+              </div>
+            </div>
+            <div class="status">Disponible</div>
+            <p class="app-description">Un reproductor multimedia para disfrutar tu biblioteca de música y videos, organizar listas y controlar la reproducción con una interfaz moderna.</p>
+            <div class="chips">
+              <span>Música</span><span>Videos</span><span>Listas</span><span>Reproducción en segundo plano</span>
+            </div>
+            <a class="button button-primary" href="https://github.com/netray27/MUSIC-PRO-UPDATES/releases" target="_blank" rel="noopener noreferrer">Ver versiones y descargas <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="app-card notes">
+            <div class="app-head">
+              <div class="app-symbol" aria-hidden="true">NP</div>
+              <div>
+                <div class="app-category">Productividad · Código</div>
+                <h3>NOTES PRO</h3>
+              </div>
+            </div>
+            <div class="status">En desarrollo</div>
+            <p class="app-description">Un editor universal en desarrollo para escribir notas, trabajar con texto y editar archivos de programación, desde una sola aplicación.</p>
+            <div class="chips">
+              <span>Notas</span><span>Editor de código</span><span>Archivos extensos</span><span>Productividad</span>
+            </div>
+            <span class="button button-disabled" aria-disabled="true">Próximamente</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="novedades" aria-labelledby="novedades-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Noticias y actualizaciones</div>
+          <h2 id="novedades-title">Lo nuevo en ROY APPS.</h2>
+          <p>Conoce los avances y lanzamientos de nuestros proyectos.</p>
+        </div>
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-meta"><span class="news-tag">Disponible</span><span>MUSIC PRO · Versión 3.2</span></div>
+            <h3>MUSIC PRO 3.2 ya está disponible</h3>
+            <p>La nueva versión incorpora una identidad visual renovada y mejoras generales para seguir perfeccionando la experiencia.</p>
+            <ul class="news-list">
+              <li>Nuevo icono de la aplicación.</li>
+              <li>Nuevos colores para la interfaz.</li>
+              <li>Otros ajustes y mejoras generales.</li>
+            </ul>
+            <a class="news-link" href="https://github.com/netray27/MUSIC-PRO-UPDATES/releases" target="_blank" rel="noopener noreferrer">Ver versión y descargar ↗</a>
+          </article>
+          <article class="news-card">
+            <div class="news-meta"><span class="news-tag">En desarrollo</span><span>NOTES PRO</span></div>
+            <h3>Seguimos construyendo NOTES PRO</h3>
+            <p>Estamos desarrollando un editor universal para tomar notas y trabajar con archivos de texto y código desde Android.</p>
+            <a class="news-link" href="#aplicaciones">Conocer el proyecto ↗</a>
+          </article>
+        </div>
+        <div class="gallery-note"><strong>Galería de aplicaciones:</strong> próximamente mostraremos capturas reales de MUSIC PRO y NOTES PRO.
+          <br>Las imágenes oficiales se incorporarán cuando estén seleccionadas para mantener la web fiel a cada aplicación.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="principios-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Nuestra manera de crear</div>
+          <h2 id="principios-title">Tecnología con propósito.</h2>
+          <p>Buscamos que cada aplicación sea clara, práctica y mejore con el tiempo.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">✦</div>
+            <h3>Ideas propias</h3>
+            <p>Proyectos independientes desarrollados con identidad y objetivos claros.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">⌘</div>
+            <h3>Experiencia práctica</h3>
+            <p>Interfaces pensadas para facilitar el uso y hacer más sencillas las tareas.</p>
+          </article>
+          <article class="value-card">
+            <div class="value-icon" aria-hidden="true">↗</div>
+            <h3>Mejora continua</h3>
+            <p>Actualizaciones y nuevas ideas para seguir haciendo crecer cada proyecto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros">
+      <div class="container">
+        <div class="about-panel">
+          <div class="eyebrow">Nuestra identidad</div>
+          <h2>Esto es <span class="gradient-text">ROY APPS.</span></h2>
+          <p>ROY APPS es un espacio independiente de creación de software. Nuestro objetivo es desarrollar aplicaciones útiles, cuidar la experiencia de las personas y convertir buenas ideas en herramientas digitales.</p>
+          <div class="about-actions">
+            <a class="button button-primary" href="https://github.com/netray27" target="_blank" rel="noopener noreferrer">Visitar nuestro GitHub ↗</a>
+            <a class="button button-quiet" href="https://github.com/netray27/MUSIC-PRO-UPDATES/releases" target="_blank" rel="noopener noreferrer">Descargar MUSIC PRO ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">ROY APPS</span>
+      <span>© <span id="year"></span> ROY APPS. Todos los derechos reservados.</span>
+      <span>Hecho con creatividad e innovación.</span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
